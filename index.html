@@ -3,54 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English Road to IELTS | 极简版</title>
+<title>English Road to IELTS | 柔和课本风</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#fff;color:#333;display:flex;min-height:100vh}
-.sidebar{width:220px;background:#f6f8fa;border-right:1px solid #e5e7eb;padding:20px;position:fixed;height:100vh;overflow-y:auto}
-.sidebar h2{color:#0f3460;margin-bottom:24px;font-size:18px}
-.sidebar a{display:block;padding:10px 8px;color:#222;text-decoration:none;border-radius:6px;margin-bottom:6px}
-.sidebar a:hover{background:#eef5ff;color:#0f3460}
-.main{margin-left:220px;width:100%;padding:30px}
-.dash{background:#f8fafc;padding:20px;border-radius:8px;margin-bottom:24px}
-.btn{background:#0f3460;color:#fff;border:none;padding:10px 16px;border-radius:6px;cursor:pointer;margin:4px}
-.btn-orange{background:#e94560}
-.box{margin:20px 0;padding:16px;border:1px solid #eee;border-radius:8px}
-input,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin:8px 0}
-@media(max-width:768px){
-  .sidebar{width:100%;height:auto;position:relative}
-  .main{margin-left:0}
-  body{flex-direction:column}
-}
+body{background:#f8f6f0;color:#333}
+nav{background:#e6f7ef;padding:16px;box-shadow:0 2px 8px #00000010}
+nav a{margin:0 10px;text-decoration:none;color:#206b4e;font-weight:500}
+.container{padding:24px;max-width:1000px;margin:0 auto}
+.card{background:#fff;padding:20px;border-radius:14px;box-shadow:0 3px 10px #00000008;margin-bottom:18px}
+.btn{background:#42b983;color:#fff;border:none;padding:10px 16px;border-radius:999px;cursor:pointer;margin:4px}
+input,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
 </style>
 </head>
 <body>
-<div class="sidebar">
-  <h2>English Road to IELTS</h2>
+<nav>
   <a href="#">首页</a>
-  <a href="#">字母 A-Z</a>
+  <a href="#">字母</a>
   <a href="#">音标</a>
-  <a href="#">单词学习</a>
-  <a href="#">句子 & 语法</a>
-  <a href="#">口语跟读</a>
+  <a href="#">单词</a>
+  <a href="#">语法句子</a>
+  <a href="#">口语</a>
   <a href="#">写作</a>
-  <a href="#">雅思专区</a>
-  <a href="#">个人中心</a>
-</div>
-<div class="main">
-  <div class="dash">
-    <h3>学习仪表盘</h3>
-    <p>今日进度：30%｜生词：12｜已打卡</p>
+  <a href="#">雅思</a>
+</nav>
+<div class="container">
+  <div class="card">
+    <h3>📖 零基础 → 雅思学习站</h3>
+    <p>适合慢慢打基础，跟读、记单词、练习作文</p>
   </div>
-  <div class="box">
-    <h4>朗读示范</h4>
-    <input id="speakText" value="Hello, this is my English study website.">
-    <button class="btn" onclick="speak()">播放发音</button>
+  <div class="card">
+    <h4>文字朗读</h4>
+    <input id="speakText" value="Practice English every day.">
+    <button class="btn" onclick="speak()">播放</button>
   </div>
-  <div class="box">
-    <h4>跟读录音识别</h4>
-    <p>读出上面句子，点开始录音</p>
-    <button class="btn btn-orange" onclick="startRec()">开始录音</button>
+  <div class="card">
+    <h4>跟读练习</h4>
+    <button class="btn" onclick="startRec()">录音跟读</button>
     <p id="recResult"></p>
   </div>
 </div>

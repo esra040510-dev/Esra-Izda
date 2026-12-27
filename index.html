@@ -5,66 +5,552 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>English Road to IELTS | 应试版</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#fff;color:#111}
-nav{background:#222;padding:14px}
-nav a{color:#fff;text-decoration:none;margin:0 8px;font-size:14px}
-.container{padding:20px;max-width:1100px;margin:0 auto}
-.highlight{color:#d62828;font-weight:bold}
-.box{border:1px solid #ccc;padding:16px;margin:12px 0}
-.btn{background:#d62828;color:#fff;border:none;padding:9px 14px;cursor:pointer}
-input,textarea{width:100%;padding:9px;border:1px solid #999;margin:6px 0}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+}
+body {
+    background-color: #ffffff;
+    color: #111111;
+    line-height: 1.65;
+}
+/* 顶部导航 */
+nav {
+    background-color: #222222;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    margin: 0 9px;
+    font-size: 14px;
+    transition: color 0.22s ease;
+}
+nav a:hover {
+    color: #ff4444;
+}
+nav a.active {
+    color: #ff4444;
+    font-weight: 600;
+}
+.container {
+    padding: 22px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.highlight {
+    color: #d62828;
+    font-weight: bold;
+}
+.box {
+    border: 1px solid #cccccc;
+    padding: 18px;
+    margin: 14px 0;
+    border-radius: 4px;
+}
+.box h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+.btn {
+    background-color: #d62828;
+    color: #ffffff;
+    border: none;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    border-radius: 3px;
+    margin: 3px;
+}
+.btn:hover {
+    background-color: #b91c1c;
+}
+.btn-speak {
+    background-color: #2563eb;
+}
+.btn-speak:hover {
+    background-color: #1d4ed8;
+}
+.btn-bookmark {
+    background-color: #16a34a;
+}
+.btn-bookmark:hover {
+    background-color: #15803d;
+}
+input, textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #999999;
+    margin: 6px 0;
+    font-size: 14px;
+    border-radius: 3px;
+}
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+/* 字母网格 */
+.alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+.alphabet-item {
+    border: 1px solid #ddd;
+    padding: 10px 4px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+.alphabet-item:hover {
+    background-color: #f3f4f6;
+}
+/* 单词列表 */
+.word-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+.word-item:last-child {
+    border-bottom: none;
+}
+.word-text {
+    flex: 1;
+}
+/* 笔记面板 */
+.note-block {
+    background-color: #fef2f2;
+    padding: 12px;
+    border-left: 4px solid #d62828;
+    margin: 10px 0;
+}
+.note-item {
+    padding: 8px 0;
+    border-bottom: 1px dashed #ccc;
+}
+.note-item:last-child {
+    border-bottom: none;
+}
+/* 收藏列表 */
+.bookmark-item {
+    padding: 7px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+.tab-group {
+    margin: 12px 0;
+}
+.tab-btn {
+    padding: 8px 13px;
+    border: 1px solid #aaa;
+    background: #fff;
+    cursor: pointer;
+    margin-right: 4px;
+}
+.tab-btn.active {
+    background-color: #222;
+    color: white;
+    border-color: #222;
+}
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+#recResult {
+    margin-top: 8px;
+    color: #222;
+    background: #f9fafb;
+    padding: 8px;
+}
+@media(max-width:720px) {
+    nav {
+        padding: 10px;
+    }
+    nav a {
+        display: inline-block;
+        margin: 4px 6px;
+        font-size: 13px;
+    }
+    .container {
+        padding: 14px;
+    }
+}
 </style>
 </head>
 <body>
 <nav>
-  <a href="#">首页</a>
-  <a href="#">听力</a>
-  <a href="#">阅读</a>
-  <a href="#">写作Task1</a>
-  <a href="#">写作Task2</a>
-  <a href="#">口语Part1-3</a>
-  <a href="#">计时模考</a>
+    <a href="#" class="tab-btn-nav active" data-target="home">首页</a>
+    <a href="#" class="tab-btn-nav" data-target="alphabet">字母 A-Z</a>
+    <a href="#" class="tab-btn-nav" data-target="word">单词学习</a>
+    <a href="#" class="tab-btn-nav" data-target="sentence">句子练习</a>
+    <a href="#" class="tab-btn-nav" data-target="ielts">雅思专区</a>
+    <a href="#" class="tab-btn-nav" data-target="note">笔记</a>
+    <a href="#" class="tab-btn-nav" data-target="bookmark">收藏</a>
+    <a href="#" class="tab-btn-nav" data-target="progress">学习进度</a>
+    <a href="#" class="tab-btn-nav" data-target="error">错题本</a>
 </nav>
+
 <div class="container">
-  <h3>IELTS 备考工具 <span class="highlight">重点标记红色</span></h3>
-  <div class="box">
-    <h4>范文朗读</h4>
-    <input id="speakText" value="The chart illustrates the change in population over the decade.">
-    <button class="btn" onclick="speak()">朗读</button>
-  </div>
-  <div class="box">
-    <h4>口语录音练习</h4>
-    <button class="btn" onclick="startRec()">开始录音</button>
-    <p id="recResult"></p>
-  </div>
-  <div class="box">
-    <h4>快速提示</h4>
-    <p>适合刷题、看范文、计时训练，信息紧凑</p>
-  </div>
+    <!-- 首页 -->
+    <section id="home" class="tab-content active">
+        <h3>IELTS 备考工具 <span class="highlight">重点标记红色</span></h3>
+        <div class="box">
+            <h4>欢迎来到你的英语学习站</h4>
+            <p>从零基础字母、音标、单词、句子，一路到雅思听、说、读、写。每一个字母、单词、句子都配有独立语音播放。你可以收藏内容、写笔记，所有数据保存在本地浏览器。</p>
+        </div>
+        <div class="box">
+            <h4>快速朗读测试</h4>
+            <input id="homeSpeakText" value="The chart illustrates the change in population over the decade.">
+            <button class="btn btn-speak" onclick="speakText(document.getElementById('homeSpeakText').value, 'en-GB')">朗读</button>
+        </div>
+        <div class="box">
+            <h4>口语录音练习</h4>
+            <button class="btn" onclick="startRec()">开始录音</button>
+            <div id="recResult"></div>
+        </div>
+    </section>
+
+    <!-- 字母页面 -->
+    <section id="alphabet" class="tab-content">
+        <h3>字母 A-Z 学习</h3>
+        <div class="box">
+            <h4>点击字母播放发音</h4>
+            <div class="alphabet-grid" id="alphabetBox"></div>
+            <p style="margin-top:12px;color:#555;">说明：点击任意字母，播放一次英式发音。后续可以再加音标、口型说明。</p>
+        </div>
+    </section>
+
+    <!-- 单词页面 -->
+    <section id="word" class="tab-content">
+        <h3>单词学习</h3>
+        <div class="box">
+            <h4>示范单词列表（你后续可以导入雅思词库）</h4>
+            <div id="wordListBox"></div>
+        </div>
+        <div class="box">
+            <h4>自定义单词</h4>
+            <input id="customWord" placeholder="输入英文单词">
+            <button class="btn btn-speak" onclick="speakText(document.getElementById('customWord').value, 'en-GB')">播放</button>
+            <button class="btn btn-bookmark" onclick="saveBookmark(document.getElementById('customWord').value, 'word')">收藏这个单词</button>
+        </div>
+    </section>
+
+    <!-- 句子页面 -->
+    <section id="sentence" class="tab-content">
+        <h3>句子跟读练习</h3>
+        <div class="box">
+            <h4>示范句子</h4>
+            <div id="sentenceListBox"></div>
+        </div>
+        <div class="box">
+            <h4>自定义句子</h4>
+            <textarea id="customSentence" placeholder="写英文句子，点击播放"></textarea>
+            <button class="btn btn-speak" onclick="speakText(document.getElementById('customSentence').value, 'en-GB')">播放句子</button>
+            <button class="btn btn-bookmark" onclick="saveBookmark(document.getElementById('customSentence').value, 'sentence')">收藏句子</button>
+        </div>
+    </section>
+
+    <!-- 雅思专区 -->
+    <section id="ielts" class="tab-content">
+        <h3>雅思专区</h3>
+        <div class="box">
+            <h4>Task1 图表范文</h4>
+            <p>The line graph shows the percentage of people using different transport types in a city from 2000 to 2020.</p>
+            <button class="btn btn-speak" onclick="speakText('The line graph shows the percentage of people using different transport types in a city from 2000 to 2020.', 'en-GB')">播放</button>
+        </div>
+        <div class="box">
+            <h4>Task2 大作文示例</h4>
+            <p>Some people believe that education is the key to solving poverty, while others argue that economic development is more important.</p>
+            <button class="btn btn-speak" onclick="speakText('Some people believe that education is the key to solving poverty, while others argue that economic development is more important.', 'en-GB')">播放</button>
+        </div>
+        <div class="box">
+            <h4>口语 Part 2 素材</h4>
+            <p>I would like to talk about a park I often visit with my friends on weekends.</p>
+            <button class="btn btn-speak" onclick="speakText('I would like to talk about a park I often visit with my friends on weekends.', 'en-GB')">播放</button>
+        </div>
+    </section>
+
+    <!-- 笔记 -->
+    <section id="note" class="tab-content">
+        <h3>笔记管理</h3>
+        <div class="box">
+            <h4>新建笔记</h4>
+            <textarea id="noteInput" placeholder="在这里写下你的学习笔记，单词难点、语法、雅思作文思路都可以"></textarea>
+            <button class="btn" onclick="saveNote()">保存笔记</button>
+        </div>
+        <div class="box">
+            <h4>我的笔记</h4>
+            <div id="noteListBox"></div>
+        </div>
+    </section>
+
+    <!-- 收藏 -->
+    <section id="bookmark" class="tab-content">
+        <h3>收藏内容</h3>
+        <div class="box">
+            <div id="bookmarkListBox"></div>
+        </div>
+    </section>
+
+    <!-- 学习进度 -->
+    <section id="progress" class="tab-content">
+        <h3>学习进度</h3>
+        <div class="box">
+            <h4>本地记录</h4>
+            <p>目前版本：简易统计，后续可以加上打卡天数、已学单词数量、艾宾浩斯复习计划。</p>
+            <p>收藏数量：<span id="countBookmark">0</span></p>
+            <p>笔记数量：<span id="countNote">0</span></p>
+        </div>
+    </section>
+
+    <!-- 错题本 -->
+    <section id="error" class="tab-content">
+        <h3>错题本</h3>
+        <div class="box">
+            <h4>错题录入</h4>
+            <textarea id="errorInput" placeholder="录入做错的单词、句子、雅思题目"></textarea>
+            <button class="btn" onclick="saveError()">保存错题</button>
+        </div>
+        <div class="box">
+            <h4>错题列表</h4>
+            <div id="errorListBox"></div>
+        </div>
+    </section>
 </div>
+
 <script>
 const synth = window.speechSynthesis;
-function speak(){
-  const text = document.getElementById("speakText").value;
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = "en-GB";
-  synth.speak(utter);
+
+// 单次播放语音
+function speakText(text, lang = "en-GB") {
+    if (!text || text.trim() === "") return;
+    const utter = new SpeechSynthesisUtterance(text.trim());
+    utter.lang = lang;
+    synth.speak(utter);
 }
+
+// 语音识别跟读
 let rec;
-function startRec(){
-  window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!window.SpeechRecognition){
-    document.getElementById("recResult").innerText="浏览器不支持语音识别";
-    return;
-  }
-  rec = new SpeechRecognition();
-  rec.lang = "en-GB";
-  rec.onresult = e=>{
-    const got = e.results[0][0].transcript;
-    document.getElementById("recResult").innerText = `识别结果：${got}`;
-  }
-  rec.start();
+function startRec() {
+    window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!window.SpeechRecognition) {
+        document.getElementById("recResult").innerText = "当前浏览器不支持语音识别，推荐 Edge / Chrome。";
+        return;
+    }
+    rec = new SpeechRecognition();
+    rec.lang = "en-GB";
+    rec.continuous = false;
+    rec.interimResults = false;
+    rec.onresult = function (e) {
+        const got = e.results[0][0].transcript;
+        document.getElementById("recResult").innerText = `识别结果：${got}`;
+    }
+    rec.onerror = function () {
+        document.getElementById("recResult").innerText = "识别出错，请重试。";
+    }
+    rec.start();
+}
+
+// 导航切换
+const navLinks = document.querySelectorAll(".tab-btn-nav");
+const tabContents = document.querySelectorAll(".tab-content");
+navLinks.forEach(link => {
+    link.onclick = function (e) {
+        e.preventDefault();
+        const targetId = this.dataset.target;
+        navLinks.forEach(l => l.classList.remove("active"));
+        tabContents.forEach(c => c.classList.remove("active"));
+        this.classList.add("active");
+        document.getElementById(targetId).classList.add("active");
+    }
+});
+
+// 渲染字母
+function renderAlphabet() {
+    const box = document.getElementById("alphabetBox");
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    box.innerHTML = "";
+    for (let ch of letters) {
+        const div = document.createElement("div");
+        div.className = "alphabet-item";
+        div.innerText = ch;
+        div.onclick = () => speakText(ch, "en-GB");
+        box.appendChild(div);
+    }
+}
+
+// 单词示例
+function renderWordList() {
+    const box = document.getElementById("wordListBox");
+    const wordData = [
+        {w: "achieve", mean: "v. 实现，达成"},
+        {w: "analyze", mean: "v. 分析"},
+        {w: "benefit", mean: "n./v. 益处，受益"},
+        {w: "consequence", mean: "n. 结果，后果"},
+        {w: "demonstrate", mean: "v. 证明，展示"},
+        {w: "environment", mean: "n. 环境"},
+        {w: "fundamental", mean: "adj. 基础的，根本的"},
+        {w: "generate", mean: "v. 产生，生成"},
+        {w: "highlight", mean: "v. 强调，突出"},
+        {w: "illustrate", mean: "v. 说明，阐释"}
+    ];
+    box.innerHTML = "";
+    for (let item of wordData) {
+        const wrap = document.createElement("div");
+        wrap.className = "word-item";
+        wrap.innerHTML = `
+            <span class="word-text">${item.w} — ${item.mean}</span>
+            <button class="btn btn-speak" onclick="speakText('${item.w}', 'en-GB')">播放</button>
+            <button class="btn btn-bookmark" onclick="saveBookmark('${item.w}', 'word')">收藏</button>
+        `;
+        box.appendChild(wrap);
+    }
+}
+
+// 句子示例
+function renderSentenceList() {
+    const box = document.getElementById("sentenceListBox");
+    const senData = [
+        "I practise English every day.",
+        "Reading helps to improve vocabulary.",
+        "It is important to keep consistent.",
+        "I hope I can get a good IELTS score.",
+        "The problem requires careful consideration."
+    ];
+    box.innerHTML = "";
+    for (let s of senData) {
+        const wrap = document.createElement("div");
+        wrap.className = "word-item";
+        wrap.innerHTML = `
+            <span class="word-text">${s}</span>
+            <button class="btn btn-speak" onclick="speakText('${s}', 'en-GB')">播放</button>
+            <button class="btn btn-bookmark" onclick="saveBookmark('${s}', 'sentence')">收藏</button>
+        `;
+        box.appendChild(wrap);
+    }
+}
+
+// 收藏
+function getBookmarks() {
+    const raw = localStorage.getItem("bookmarks");
+    return raw ? JSON.parse(raw) : [];
+}
+function saveBookmark(text, type) {
+    const list = getBookmarks();
+    const obj = {text, type, time: new Date().toLocaleString()};
+    list.push(obj);
+    localStorage.setItem("bookmarks", JSON.stringify(list));
+    renderBookmark();
+    updateCount();
+}
+function renderBookmark() {
+    const box = document.getElementById("bookmarkListBox");
+    const list = getBookmarks();
+    box.innerHTML = "";
+    if (list.length === 0) {
+        box.innerHTML = "<p>暂无收藏</p>";
+        return;
+    }
+    list.forEach((b, idx) => {
+        const div = document.createElement("div");
+        div.className = "bookmark-item";
+        div.innerHTML = `
+            <div>[${b.type}] ${b.text}</div>
+            <button class="btn btn-speak" onclick="speakText('${b.text}', 'en-GB')">播放</button>
+        `;
+        box.appendChild(div);
+    })
+}
+
+// 笔记
+function getNotes() {
+    const raw = localStorage.getItem("notes");
+    return raw ? JSON.parse(raw) : [];
+}
+function saveNote() {
+    const input = document.getElementById("noteInput");
+    const text = input.value.trim();
+    if (!text) return;
+    const list = getNotes();
+    list.push({text, time: new Date().toLocaleString()});
+    localStorage.setItem("notes", JSON.stringify(list));
+    input.value = "";
+    renderNote();
+    updateCount();
+}
+function renderNote() {
+    const box = document.getElementById("noteListBox");
+    const list = getNotes();
+    box.innerHTML = "";
+    if (list.length === 0) {
+        box.innerHTML = "<p>暂无笔记</p>";
+        return;
+    }
+    list.forEach(n => {
+        const div = document.createElement("div");
+        div.className = "note-item";
+        div.innerHTML = `<div>${n.text}</div><div style="font-size:12px;color:#777;">${n.time}</div>`;
+        box.appendChild(div);
+    })
+}
+
+// 错题
+function getErrors() {
+    const raw = localStorage.getItem("errorList");
+    return raw ? JSON.parse(raw) : [];
+}
+function saveError() {
+    const input = document.getElementById("errorInput");
+    const text = input.value.trim();
+    if (!text) return;
+    const list = getErrors();
+    list.push({text, time: new Date().toLocaleString()});
+    localStorage.setItem("errorList", JSON.stringify(list));
+    input.value = "";
+    renderError();
+}
+function renderError() {
+    const box = document.getElementById("errorListBox");
+    const list = getErrors();
+    box.innerHTML = "";
+    if (list.length === 0) {
+        box.innerHTML = "<p>暂无错题</p>";
+        return;
+    }
+    list.forEach(e => {
+        const div = document.createElement("div");
+        div.className = "note-item";
+        div.innerHTML = `<div>${e.text}</div><div style="font-size:12px;color:#777;">${e.time}</div>`;
+        box.appendChild(div);
+    })
+}
+
+// 数量统计
+function updateCount() {
+    document.getElementById("countBookmark").innerText = getBookmarks().length;
+    document.getElementById("countNote").innerText = getNotes().length;
+}
+
+// 页面加载初始化
+window.onload = function () {
+    renderAlphabet();
+    renderWordList();
+    renderSentenceList();
+    renderBookmark();
+    renderNote();
+    renderError();
+    updateCount();
 }
 </script>
 </body>

@@ -1,1 +1,82 @@
-UI wireframe of self-hosted English learning website, minimalist tool style, left sidebar navigation, main content on right, white background, dark gray text, navy accent color, progress dashboard, quick action buttons, responsive web app, clean, no decorative pictures, soft lighting, Figma style, high detail
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Road to IELTS | 极简版</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#fff;color:#333;display:flex;min-height:100vh}
+.sidebar{width:220px;background:#f6f8fa;border-right:1px solid #e5e7eb;padding:20px;position:fixed;height:100vh;overflow-y:auto}
+.sidebar h2{color:#0f3460;margin-bottom:24px;font-size:18px}
+.sidebar a{display:block;padding:10px 8px;color:#222;text-decoration:none;border-radius:6px;margin-bottom:6px}
+.sidebar a:hover{background:#eef5ff;color:#0f3460}
+.main{margin-left:220px;width:100%;padding:30px}
+.dash{background:#f8fafc;padding:20px;border-radius:8px;margin-bottom:24px}
+.btn{background:#0f3460;color:#fff;border:none;padding:10px 16px;border-radius:6px;cursor:pointer;margin:4px}
+.btn-orange{background:#e94560}
+.box{margin:20px 0;padding:16px;border:1px solid #eee;border-radius:8px}
+input,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin:8px 0}
+@media(max-width:768px){
+  .sidebar{width:100%;height:auto;position:relative}
+  .main{margin-left:0}
+  body{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <h2>English Road to IELTS</h2>
+  <a href="#">首页</a>
+  <a href="#">字母 A-Z</a>
+  <a href="#">音标</a>
+  <a href="#">单词学习</a>
+  <a href="#">句子 & 语法</a>
+  <a href="#">口语跟读</a>
+  <a href="#">写作</a>
+  <a href="#">雅思专区</a>
+  <a href="#">个人中心</a>
+</div>
+<div class="main">
+  <div class="dash">
+    <h3>学习仪表盘</h3>
+    <p>今日进度：30%｜生词：12｜已打卡</p>
+  </div>
+  <div class="box">
+    <h4>朗读示范</h4>
+    <input id="speakText" value="Hello, this is my English study website.">
+    <button class="btn" onclick="speak()">播放发音</button>
+  </div>
+  <div class="box">
+    <h4>跟读录音识别</h4>
+    <p>读出上面句子，点开始录音</p>
+    <button class="btn btn-orange" onclick="startRec()">开始录音</button>
+    <p id="recResult"></p>
+  </div>
+</div>
+<script>
+const synth = window.speechSynthesis;
+function speak(){
+  const text = document.getElementById("speakText").value;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "en-US";
+  synth.speak(utter);
+}
+let rec;
+function startRec(){
+  window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!window.SpeechRecognition){
+    document.getElementById("recResult").innerText="浏览器不支持语音识别";
+    return;
+  }
+  rec = new SpeechRecognition();
+  rec.lang = "en-US";
+  rec.onresult = e=>{
+    const got = e.results[0][0].transcript;
+    document.getElementById("recResult").innerText = `识别结果：${got}`;
+  }
+  rec.start();
+}
+</script>
+</body>
+</html>

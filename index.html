@@ -105,7 +105,7 @@ body {
 .dict-box p { font-size: 14px; color: #475569; margin-bottom: 6px; }
 .dict-input { width: 100%; padding: 9px 11px; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; margin-bottom: 8px; }
 
-/* ---------- 作文 / 雅思 文章 ---------- */
+/* ---------- 作文 / important 文章 ---------- */
 .article { background: #fff; border: 1px solid #e8ebf4; border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; }
 .article h3 { font-size: 20px; font-weight: 800; color: #1f2937; margin-bottom: 6px; line-height: 1.5; }
 .badge { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; }
@@ -156,7 +156,7 @@ textarea { width: 100%; min-height: 120px; padding: 12px; font-size: 16px; font-
 <div id="home">
   <div class="nav-panel">
     <div class="nav-title">Esra·English</div>
-    <div class="nav-sub">单词 · 句子 · 作文 · 雅思</div>
+    <div class="nav-sub">单词 · 句子 · 作文 · important</div>
     <button class="nav-btn nav-word" data-page="word">单词</button>
     <button class="nav-btn nav-sent" data-page="sentence">句子</button>
     <button class="nav-btn nav-write" data-page="writing">作文练习</button>
@@ -207,7 +207,7 @@ textarea { width: 100%; min-height: 120px; padding: 12px; font-size: 16px; font-
 <section class="page" id="page-note">
   <button class="back" data-home>← 返回</button>
   <div class="page-title">学习笔记</div>
-  <textarea id="noteInput" placeholder="记单词难点、语法、雅思思路……"></textarea>
+  <textarea id="noteInput" placeholder="记单词难点、语法、important思路……"></textarea>
   <p style="margin:10px 0"><button class="btn" id="noteSave">保存笔记</button></p>
   <div id="noteList"></div>
 </section>
@@ -223,7 +223,7 @@ textarea { width: 100%; min-height: 120px; padding: 12px; font-size: 16px; font-
     <button class="btn sm ghost" data-cat="word">单词</button>
     <button class="btn sm ghost" data-cat="sentence">句子</button>
     <button class="btn sm ghost" data-cat="story">作文</button>
-    <button class="btn sm ghost" data-cat="ielts">雅思</button>
+    <button class="btn sm ghost" data-cat="ielts">important</button>
   </div>
   <div id="errorList"></div>
 </section>
@@ -7430,7 +7430,7 @@ textarea { width: 100%; min-height: 120px; padding: 12px; font-size: 16px; font-
 ["I keep a notebook for new expressions.", "我用一个本子记新表达。"],
 ["Mistakes are part of learning.", "错误是学习的一部分。"],
 ["Slow progress is still progress.", "慢一点的进步也是进步。"],
-["I want to reach a score of six in IELTS.", "我想雅思拿到六分。"],
+["I want to reach a score of six in IELTS.", "我想important拿到六分。"],
 ["The reading part is the hardest for me.", "阅读部分对我来说最难。"],
 ["I need to improve my writing speed.", "我需要提高写作速度。"],
 ["The essay should have a clear structure.", "作文应该有清晰的结构。"],
@@ -10471,7 +10471,7 @@ function openSentGroup(gi) {
   window.scrollTo(0, 0);
 }
 
-/* ---------------- 作文 / 雅思 ---------------- */
+/* ---------------- 作文 / important ---------------- */
 var BADGE = { "简单": "easy", "中等": "mid", "复杂": "hard" };
 function renderStories() {
   E("storyList").innerHTML = STORY.map(function (s, i) {
@@ -10784,7 +10784,7 @@ setInterval(tick, 15000);
 /* 数据规模自检（页面可见） */
 var wt = WCATS.reduce(function (a, c) { return a + c.words.length; }, 0);
 var st = SENTS.reduce(function (a, g) { return a + g.items.length; }, 0);
-if (window.console) console.log("[English Road] 词条 " + wt + " · 句子 " + st + " · 作文 " + STORY.length + " · 雅思 " + IELT.length);
+if (window.console) console.log("[English Road] 词条 " + wt + " · 句子 " + st + " · 作文 " + STORY.length + " · important " + IELT.length);
 
 </script>
 </body>

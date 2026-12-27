@@ -3,488 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English Road to IELTS | 美式学习版</title>
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: "Segoe UI", Roboto, system-ui, sans-serif;
-}
-body {
-    background-color: #ffffff;
-    color: #111;
-    line-height: 1.7;
-}
-/* 顶部主导航 */
-header {
-    background: #222;
-    color: #fff;
-    padding: 14px 20px;
-    position: sticky;
-    top: 0;
-    z-index: 999;
-}
-header .main-nav > a {
-    color: #fff;
-    text-decoration: none;
-    margin: 0 10px;
-    font-size: 14px;
-}
-header .main-nav > a.active {
-    color: #ff4444;
-    font-weight: 600;
-}
-.container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 24px;
-}
-.box {
-    border: 1px solid #ccc;
-    padding: 20px;
-    margin: 16px 0;
-    border-radius: 6px;
-}
-.box h4 {
-    margin-bottom: 10px;
-}
-.btn {
-    background: #d62828;
-    color: white;
-    border: none;
-    padding: 9px 13px;
-    cursor: pointer;
-    border-radius: 3px;
-    margin: 4px;
-    font-size: 13px;
-}
-.btn-speak {
-    background: #2563eb;
-}
-.btn-speak:hover {
-    background: #1d4ed8;
-}
-.btn-bookmark {
-    background: #16a34a;
-}
-.btn-bookmark:hover {
-    background: #15803d;
-}
-.btn-success {
-    background: #059669;
-}
-input, textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #999;
-    margin: 8px 0;
-    border-radius: 4px;
-    font-size: 14px;
-}
-.alphabet-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
-    gap: 10px;
-    margin-top: 12px;
-}
-.alphabet-item {
-    border: 1px solid #ddd;
-    padding: 12px 4px;
-    text-align: center;
-    font-size: 22px;
-    font-weight: bold;
-    cursor: pointer;
-    user-select: none;
-}
-.alphabet-item:hover {
-    background: #f3f4f6;
-}
-.word-row {
-    padding: 12px 0;
-    border-bottom: 1px solid #eee;
-}
-.translation {
-    color: #444;
-    margin: 4px 0;
-}
-.score-text {
-    font-weight: bold;
-    margin: 6px 0;
-}
-.score-low {
-    color: #d62828;
-}
-.score-pass {
-    color: #059669;
-}
-.tab-content {
-    display: none;
-}
-.tab-content.active {
-    display: block;
-}
-.course-chapter {
-    margin: 12px 0;
-    border-left: 4px solid #2563eb;
-    padding-left: 12px;
-}
-.course-item {
-    cursor: pointer;
-    padding: 6px 0;
-    color: #2563eb;
-}
-.course-item:hover {
-    text-decoration: underline;
-}
-.error-tab-group button {
-    padding: 8px 12px;
-    margin: 3px;
-}
-.img-placeholder {
-    width: 180px;
-    height: 120px;
-    background: #eee;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size:12px;
-    color:#666;
-    margin: 8px 0;
-}
-@media(max-width:700px) {
-    header {
-        padding: 10px;
-    }
-    header a {
-        display: inline-block;
-        margin: 3px 5px;
-        font-size:13px;
-    }
-    .container {
-        padding: 14px;
-    }
-}
-</style>
-</head>
-<body>
-<header>
-    <div class="main-nav">
-        <a href="#" data-target="home" class="nav-link active">首页</a>
-        <a href="#" data-target="course" class="nav-link">课程</a>
-        <a href="#" data-target="bookmark" class="nav-link">收藏</a>
-        <a href="#" data-target="note" class="nav-link">笔记</a>
-        <a href="#" data-target="progress" class="nav-link">学习进度</a>
-        <a href="#" data-target="error" class="nav-link">错题本</a>
-    </div>
-</header>
-<div class="container">
-    <!-- 首页 -->
-    <section id="home" class="tab-content active">
-        <div class="box">
-            <h3>English Road to IELTS｜美式英语学习平台</h3>
-            <p>从零基础字母、音标、单词、语法，一路学到雅思。全部发音以美式 en-US 为标准。支持播放、跟读打分、默写练习，自动管理错题。</p>
-        </div>
-        <div class="box">
-            <h4>快捷入口</h4>
-            <p>请到【课程】板块开始按顺序学习，章节由浅入深。</p>
-        </div>
-    </section>
-
-    <!-- 课程主页面 -->
-    <section id="course" class="tab-content">
-        <div class="box">
-            <h3>课程目录（由浅入深）</h3>
-            <div class="course-chapter">
-                <h4>第 1 章｜基础入门</h4>
-                <div class="course-item" data-lesson="letterA">1.1 英文字母 A-Z</div>
-                <div class="course-item" data-lesson="spellBasic">1.2 基础拼读规则</div>
-                <div class="course-item" data-lesson="phonetic">1.3 元音、辅音 & 音标</div>
-            </div>
-            <div class="course-chapter">
-                <h4>第 2 章｜主题单词</h4>
-                <div class="course-item" data-lesson="wordFamily">2.1 家庭类单词</div>
-                <div class="course-item" data-lesson="wordFruit">2.2 水果类单词（示例进度：50%）</div>
-                <div class="course-item" data-lesson="wordAnimal">2.3 动物类单词</div>
-            </div>
-            <div class="course-chapter">
-                <h4>第 3 章｜句型与语法</h4>
-                <div class="course-item" data-lesson="sentenceBasic">3.1 基础简单句</div>
-                <div class="course-item" data-lesson="grammarTense">3.2 时态基础</div>
-            </div>
-            <div class="course-chapter">
-                <h4>第 4 章｜雅思专项</h4>
-                <div class="course-item" data-lesson="ieltsSpeak">4.1 雅思口语</div>
-                <div class="course-item" data-lesson="ieltsWrite">4.2 雅思写作</div>
-            </div>
-        </div>
-        <div id="lessonView" class="box"></div>
-    </section>
-
-    <!-- 收藏 -->
-    <section id="bookmark" class="tab-content">
-        <div class="box">
-            <h3>我的收藏</h3>
-            <div id="bookmarkList"></div>
-        </div>
-    </section>
-
-    <!-- 笔记 -->
-    <section id="note" class="tab-content">
-        <div class="box">
-            <h3>笔记</h3>
-            <textarea id="noteInput" placeholder="写下学习笔记"></textarea>
-            <button class="btn" onclick="saveNote()">保存笔记</button>
-            <div id="noteList"></div>
-        </div>
-    </section>
-
-    <!-- 学习进度 -->
-    <section id="progress" class="tab-content">
-        <div class="box">
-            <h3>学习时长 & 课程进度</h3>
-            <p>今日累计学习：<span id="todayTime">0</span> 分钟</p>
-            <p>课程进度保存：</p>
-            <ul id="progressList"></ul>
-            <button class="btn" onclick="saveProgressManual()">保存当前进度</button>
-        </div>
-    </section>
-
-    <!-- 错题本 -->
-    <section id="error" class="tab-content">
-        <div class="box">
-            <h3>错题本</h3>
-            <div class="error-tab-group">
-                <button class="btn btn-speak" onclick="switchErrorType('pron')">发音错题</button>
-                <button class="btn btn-bookmark" onclick="switchErrorType('spell')">默写错题</button>
-            </div>
-            <div id="errorList"></div>
-        </div>
-    </section>
-</div>
-
-<script>
-const synth = window.speechSynthesis;
-const SPEECH_LANG = "en-US";
-const PASS_SCORE = 60;
-let currentErrorType = "pron";
-let startTime = Date.now();
-
-// 本地存储工具
-function getStorage(key) {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : [];
-}
-function setStorage(key, val) {
-    localStorage.setItem(key, JSON.stringify(val));
-}
-
-// 播放美式发音
-function speakText(text) {
-    if (!text || !text.trim()) return;
-    const u = new SpeechSynthesisUtterance(text.trim());
-    u.lang = SPEECH_LANG;
-    synth.speak(u);
-}
-
-// 简易打分：文本相似度百分比
-function calcScore(target, got) {
-    const t = target.toLowerCase().trim();
-    const g = got.toLowerCase().trim();
-    if (t === g) return 100;
-    let match = 0;
-    for(let i = 0; i < Math.min(t.length,g.length); i++){
-        if(t[i] === g[i]) match++;
-    }
-    return Math.round((match / t.length) * 100);
-}
-
-// 跟读识别
-function startListen(targetText, onResult) {
-    window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!window.SpeechRecognition) {
-        alert("浏览器不支持语音识别，请使用 Chrome / Edge");
-        return;
-    }
-    const rec = new SpeechRecognition();
-    rec.lang = SPEECH_LANG;
-    rec.onresult = e => {
-        const got = e.results[0][0].transcript;
-        const s = calcScore(targetText, got);
-        onResult(got, s);
-    };
-    rec.start();
-}
-
-// 错题管理
-function addError(type, text, category) {
-    const list = getStorage("errorList");
-    const exist = list.find(x => x.text === text && x.type === type);
-    if (exist) return;
-    list.push({ type, text, category, time: new Date().toLocaleString() });
-    setStorage("errorList", list);
-    renderError();
-}
-function removeError(type, text) {
-    let list = getStorage("errorList");
-    list = list.filter(x => !(x.text === text && x.type === type));
-    setStorage("errorList", list);
-    renderError();
-}
-function checkPassAndRemove(type, text, score) {
-    if (score >= PASS_SCORE) {
-        removeError(type, text);
-    } else {
-        addError(type, text, "word");
-    }
-}
-
-// 课程数据
-const lessonData = {
-    letterA: {
-        title: "1.1 英文字母 A-Z",
-        render: () => {
-            let html = `<h4>点击字母播放美式发音</h4><div class="alphabet-grid">`;
-            "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(ch => {
-                html += `<div class="alphabet-item" onclick="speakText('${ch}')">${ch}</div>`;
-            });
-            html += `</div>`;
-            return html;
-        }
-    },
-    wordFruit: {
-        title: "2.2 水果类单词（进度 50%）",
-        render: () => {
-            const words = [
-                {en:"apple", cn:"苹果"},
-                {en:"banana", cn:"香蕉"},
-                {en:"orange", cn:"橙子"},
-                {en:"grape", cn:"葡萄"}
-            ];
-            let html = "";
-            words.forEach(w=>{
-                html += `
-                <div class="word-row">
-                    <div><strong>${w.en}</strong></div>
-                    <div class="translation">翻译：${w.cn}</div>
-                    <div class="img-placeholder">预留AI图片位置</div>
-                    <button class="btn btn-speak" onclick="speakText('${w.en}')">播放</button>
-                    <button class="btn" onclick="startListen('${w.en}', (g,s)=>{
-                        document.getElementById('score_${w.en}').innerText = '识别：'+g + '｜得分：'+s;
-                        document.getElementById('score_${w.en}').className = s >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('pron','${w.en}', s);
-                    })">跟读打分</button>
-                    <br>默写：<input id="spell_${w.en}" placeholder="写出单词">
-                    <button class="btn btn-success" onclick="
-                        const user = document.getElementById('spell_${w.en}').value;
-                        const sc = calcScore('${w.en}', user);
-                        document.getElementById('spellsc_${w.en}').innerText = '默写得分：'+sc;
-                        document.getElementById('spellsc_${w.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('spell','${w.en}', sc);
-                    ">提交默写</button>
-                    <div id="score_${w.en}" class="score-text"></div>
-                    <div id="spellsc_${w.en}" class="score-text"></div>
-                </div>`;
-            })
-            return html;
-        }
-    }
-};
-
-// 切换课程
-document.querySelectorAll(".course-item").forEach(el=>{
-    el.onclick = () => {
-        const key = el.dataset.lesson;
-        const l = lessonData[key];
-        document.getElementById("lessonView").innerHTML = `<h4>${l.title}</h4>` + l.render();
-    }
-})
-
-// 导航切换
-document.querySelectorAll(".nav-link").forEach(link=>{
-    link.onclick = (e)=>{
-        e.preventDefault();
-        const t = link.dataset.target;
-        document.querySelectorAll(".nav-link").forEach(n=>n.classList.remove("active"));
-        document.querySelectorAll(".tab-content").forEach(c=>c.classList.remove("active"));
-        link.classList.add("active");
-        document.getElementById(t).classList.add("active");
-    }
-})
-
-// 收藏、笔记、进度、错题渲染
-function saveBookmark(text) {
-    const b = getStorage("bookmark");
-    b.push({text, t: new Date().toLocaleString()});
-    setStorage("bookmark", b);
-    renderBookmark();
-}
-function renderBookmark() {
-    const box = document.getElementById("bookmarkList");
-    const list = getStorage("bookmark");
-    box.innerHTML = list.map(x=>`<div>${x.text}<button class="btn btn-speak" onclick="speakText('${x.text}')">播放</button></div>`).join("");
-}
-function saveNote() {
-    const v = document.getElementById("noteInput").value.trim();
-    if(!v) return;
-    const n = getStorage("notes");
-    n.push({text:v, t:new Date().toLocaleString()});
-    setStorage("notes", n);
-    renderNote();
-}
-function renderNote() {
-    const box = document.getElementById("noteList");
-    const list = getStorage("notes");
-    box.innerHTML = list.map(x=>`<div style="margin:8px 0;">${x.text}<br><small>${x.t}</small></div>`).join("");
-}
-function saveProgressManual() {
-    const p = getStorage("progress");
-    p.push({time: new Date().toLocaleString(), note:"当前课程进度记录"});
-    setStorage("progress", p);
-    renderProgress();
-}
-function renderProgress() {
-    const box = document.getElementById("progressList");
-    const list = getStorage("progress");
-    box.innerHTML = list.map(x=>`<li>${x.time} - ${x.note}</li>`).join("");
-}
-function switchErrorType(type) {
-    currentErrorType = type;
-    renderError();
-}
-function renderError() {
-    const box = document.getElementById("errorList");
-    const list = getStorage("errorList").filter(x=>x.type === currentErrorType);
-    if(list.length === 0) { box.innerHTML = "<p>暂无错题</p>"; return; }
-    box.innerHTML = list.map(x=>`
-        <div class="word-row">
-            <div>${x.text}｜分类：${x.category}</div>
-            <button class="btn btn-speak" onclick="speakText('${x.text}')">播放</button>
-        </div>
-    `).join("");
-}
-
-// 时长统计
-function updateTodayTime() {
-    const used = Math.round((Date.now() - startTime) / 60000);
-    document.getElementById("todayTime").innerText = used;
-}
-setInterval(updateTodayTime, 60000);
-
-window.onload = () => {
-    renderBookmark();
-    renderNote();
-    renderProgress();
-    renderError();
-}
-</script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>English Road to IELTS | 美式学习完整版</title>
 <style>
 * {
@@ -555,7 +73,10 @@ header .main-nav > a.active {
 .btn-success {
     background: #059669;
 }
-input, textarea {
+.btn-font {
+    background: #7c3aed;
+}
+input, textarea, select {
     width: 100%;
     padding: 10px;
     border: 1px solid #999;
@@ -636,6 +157,22 @@ input, textarea {
 .sub-error-buttons{
     margin: 10px 0;
 }
+.font-practice-area {
+    border: 1px solid #aaa;
+    padding: 16px;
+    margin: 10px 0;
+    background: #f8fafc;
+}
+.font-display {
+    font-size: 48px;
+    margin: 12px 0;
+    letter-spacing: 8px;
+}
+#fontCanvas {
+    border: 1px solid #999;
+    background: #fff;
+    touch-action: none;
+}
 @media(max-width:700px) {
     header {
         padding: 10px;
@@ -656,6 +193,7 @@ input, textarea {
     <div class="main-nav">
         <a href="#" data-target="home" class="nav-link active">首页</a>
         <a href="#" data-target="course" class="nav-link">课程</a>
+        <a href="#" data-target="fontPractice" class="nav-link">字体练习</a>
         <a href="#" data-target="bookmark" class="nav-link">收藏</a>
         <a href="#" data-target="note" class="nav-link">笔记</a>
         <a href="#" data-target="progress" class="nav-link">学习进度</a>
@@ -666,11 +204,11 @@ input, textarea {
     <section id="home" class="tab-content active">
         <div class="box">
             <h3>English Road to IELTS｜美式英语学习平台</h3>
-            <p>从零基础字母、音标、单词、语法，一路学到雅思。全部发音以美式 en-US 为标准。支持播放、跟读打分、默写练习，自动管理错题。</p>
+            <p>从零基础字母、音标、单词、语法，一路学到雅思。全部发音以美式 en-US 为标准。支持播放、跟读打分、默写练习、字体手写练习，自动管理错题。</p>
         </div>
         <div class="box">
             <h4>快捷入口</h4>
-            <p>请到【课程】板块开始按顺序学习，章节由浅入深。</p>
+            <p>请到【课程】板块开始按顺序学习，章节由浅入深。字体练习页面用来手写描红练习字母。</p>
         </div>
     </section>
 
@@ -678,16 +216,46 @@ input, textarea {
         <div class="box">
             <h3>课程目录（由浅入深）</h3>
             <div class="course-chapter">
-                <h4>第 1 章｜基础入门</h4>
+                <h4>第 1 章｜基础入门（完整）</h4>
                 <div class="course-item" data-lesson="letterA">1.1 英文字母 A-Z</div>
                 <div class="course-item" data-lesson="spellBasic">1.2 基础拼读规则</div>
-                <div class="course-item" data-lesson="phonetic">1.3 元音、辅音 & 音标</div>
+                <div class="course-item" data-lesson="phonetic">1.3 44 个音标</div>
             </div>
             <div class="course-chapter">
-                <h4>第 2 章｜主题单词</h4>
+                <h4>第 2 章｜主题单词（全分类）</h4>
                 <div class="course-item" data-lesson="wordFamily">2.1 家庭类单词</div>
-                <div class="course-item" data-lesson="wordFruit">2.2 水果类单词（进度：50%）</div>
-                <div class="course-item" data-lesson="wordAnimal">2.3 动物类单词</div>
+                <div class="course-item" data-lesson="wordFruit">2.2 水果类单词</div>
+                <div class="course-item" data-lesson="wordVegetable">2.3 蔬菜类单词</div>
+                <div class="course-item" data-lesson="wordFood">2.4 主食食物</div>
+                <div class="course-item" data-lesson="wordDrink">2.5 饮品</div>
+                <div class="course-item" data-lesson="wordAnimal">2.6 动物类单词</div>
+                <div class="course-item" data-lesson="wordBody">2.7 身体部位</div>
+                <div class="course-item" data-lesson="wordColor">2.8 颜色</div>
+                <div class="course-item" data-lesson="wordNumber">2.9 数字</div>
+                <div class="course-item" data-lesson="wordWeek">2.10 星期</div>
+                <div class="course-item" data-lesson="wordMonth">2.11 月份</div>
+                <div class="course-item" data-lesson="wordWeather">2.12 季节与天气</div>
+                <div class="course-item" data-lesson="wordClothes">2.13 衣物</div>
+                <div class="course-item" data-lesson="wordSchool">2.14 学校物品</div>
+                <div class="course-item" data-lesson="wordJob">2.15 职业</div>
+                <div class="course-item" data-lesson="wordTransport">2.16 交通工具</div>
+                <div class="course-item" data-lesson="wordHome">2.17 房屋家具</div>
+                <div class="course-item" data-lesson="wordKitchen">2.18 厨房用品</div>
+                <div class="course-item" data-lesson="wordSport">2.19 运动爱好</div>
+                <div class="course-item" data-lesson="wordNature">2.20 自然植物</div>
+                <div class="course-item" data-lesson="wordPlace">2.21 地点建筑</div>
+                <div class="course-item" data-lesson="wordTech">2.22 电子科技</div>
+                <div class="course-item" data-lesson="wordMood">2.23 情绪感受</div>
+                <div class="course-item" data-lesson="wordHealth">2.24 健康</div>
+                <div class="course-item" data-lesson="wordVerb">2.25 常用动词</div>
+                <div class="course-item" data-lesson="wordAdj">2.26 常用形容词</div>
+                <div class="course-item" data-lesson="wordPrep">2.27 方位介词</div>
+                <div class="course-item" data-lesson="wordShop">2.28 购物金钱</div>
+                <div class="course-item" data-lesson="wordTool">2.29 工具</div>
+                <div class="course-item" data-lesson="wordMusic">2.30 乐器</div>
+                <div class="course-item" data-lesson="wordSubject">2.31 学科</div>
+                <div class="course-item" data-lesson="wordFestival">2.32 节日</div>
+                <div class="course-item" data-lesson="wordCountry">2.33 国家与语言</div>
             </div>
             <div class="course-chapter">
                 <h4>第 3 章｜句型与语法</h4>
@@ -701,6 +269,30 @@ input, textarea {
             </div>
         </div>
         <div id="lessonView" class="box"></div>
+    </section>
+
+    <section id="fontPractice" class="tab-content">
+        <div class="box">
+            <h3>字体 / 手写描红练习</h3>
+            <div class="font-practice-area">
+                <label>选择练习字体：</label>
+                <select id="fontSelect">
+                    <option value="Arial">Arial</option>
+                    <option value="Comic Sans MS">Comic Sans MS</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Courier New">Courier New</option>
+                </select>
+                <br>
+                <label>输入要练习的字母或单词：</label>
+                <input id="fontTextInput" value="abcdefg">
+                <button class="btn btn-font" onclick="renderFontText()">显示文字</button>
+                <div class="font-display" id="fontShowText" style="font-family:Arial;">abcdefg</div>
+                <p>下面画布手写临摹（鼠标/触屏）：</p>
+                <canvas id="fontCanvas" width="480" height="240"></canvas>
+                <br>
+                <button class="btn" onclick="clearCanvas()">清空画布</button>
+            </div>
+        </div>
     </section>
 
     <section id="bookmark" class="tab-content">
@@ -756,6 +348,46 @@ const PASS_SCORE = 60;
 let currentErrorType = "pron";
 let currentErrorCategory = "word";
 let startTime = Date.now();
+
+// Canvas手写
+const canvas = document.getElementById("fontCanvas");
+const ctx = canvas.getContext("2d");
+let drawing = false;
+ctx.lineWidth = 3;
+ctx.lineCap = "round";
+ctx.strokeStyle = "#222";
+
+canvas.onmousedown = (e)=>{drawing=true;drawStart(e)};
+canvas.onmousemove = (e)=>{if(drawing) drawMove(e)};
+canvas.onmouseup = ()=>{drawing=false};
+canvas.onmouseleave = ()=>{drawing=false};
+canvas.ontouchstart = (e)=>{drawing=true;drawStart(e.touches[0])};
+canvas.ontouchmove = (e)=>{if(drawing) drawMove(e.touches[0])};
+canvas.ontouchend = ()=>{drawing=false};
+
+function getPos(e){
+    const rect = canvas.getBoundingClientRect();
+    return {x:e.clientX - rect.left, y:e.clientY - rect.top};
+}
+function drawStart(e){
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+}
+function drawMove(e){
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+}
+function clearCanvas(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+function renderFontText(){
+    const fontName = document.getElementById("fontSelect").value;
+    const text = document.getElementById("fontTextInput").value;
+    document.getElementById("fontShowText").style.fontFamily = fontName;
+    document.getElementById("fontShowText").innerText = text;
+}
 
 function getStorage(key) {
     const raw = localStorage.getItem(key);
@@ -840,42 +472,36 @@ const lessonData = {
         render: () => {
             return `
             <div class="word-row">
-                <h4>简单拼读示例</h4>
-                <p>cat /kæt/ 猫</p>
-                <button class="btn btn-speak" onclick="speakText('cat')">播放</button>
-                <button class="btn" onclick="startListen('cat', (g,s)=>{
-                    document.getElementById('score_cat').innerText = '识别：'+g + '｜得分：'+s;
-                    document.getElementById('score_cat').className = s >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                    checkPassAndRemove('pron','cat','letter', s);
+                <h4>拼读组合示例</h4>
+                <p>短元音：cat, bed, big, hot, cup</p>
+                <p>长元音：cake, name, bike, home, cute</p>
+                <p>辅音组合：sh, ch, th, ph, wh, ck, ee, oo, ai, oa, ow</p>
+                <button class="btn btn-speak" onclick="speakText('cat bed big hot cup cake name bike home cute')">播放</button>
+                <button class="btn" onclick="startListen('cat bed big hot cup cake name bike home cute', (g,s)=>{
+                    document.getElementById('score_spell').innerText = '识别：'+g + '｜得分：'+s;
+                    document.getElementById('score_spell').className = s >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
+                    checkPassAndRemove('pron','cat bed big hot cup cake name bike home cute','letter', s);
                 })">跟读打分</button>
-                <br>默写：<input id="spell_cat" placeholder="写出单词">
-                <button class="btn btn-success" onclick="
-                    const user = document.getElementById('spell_cat').value;
-                    const sc = calcScore('cat', user);
-                    document.getElementById('spellsc_cat').innerText = '默写得分：'+sc;
-                    document.getElementById('spellsc_cat').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                    checkPassAndRemove('spell','cat','letter', sc);
-                ">提交默写</button>
-                <div id="score_cat" class="score-text"></div>
-                <div id="spellsc_cat" class="score-text"></div>
+                <div id="score_spell" class="score-text"></div>
             </div>`;
         }
     },
     phonetic: {
-        title: "1.3 元音、辅音 & 音标",
+        title: "1.3 44 个音标",
         category: "letter",
         render: () => {
             return `
             <div class="word-row">
-                <h4>元音示例 a e i o u</h4>
-                <p>元音：a, e, i, o, u；其余大多为辅音</p>
-                <button class="btn btn-speak" onclick="speakText('a e i o u')">播放</button>
-                <button class="btn" onclick="startListen('a e i o u', (g,s)=>{
-                    document.getElementById('score_vowel').innerText = '识别：'+g + '｜得分：'+s;
-                    document.getElementById('score_vowel').className = s >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                    checkPassAndRemove('pron','a e i o u','letter', s);
+                <h4>单元音 12 个：/iː/ /ɪ/ /e/ /æ/ /ɑː/ /ʌ/ /ɔː/ /ɒ/ /uː/ /ʊ/ /ɜː/ /ə/</h4>
+                <h4>双元音 8 个：/eɪ/ /aɪ/ /ɔɪ/ /aʊ/ /əʊ/ /ɪə/ /eə/ /ʊə/</h4>
+                <h4>辅音 24 个：/p/ /b/ /t/ /d/ /k/ /ɡ/ /f/ /v/ /θ/ /ð/ /s/ /z/ /ʃ/ /ʒ/ /h/ /tʃ/ /dʒ/ /tr/ /dr/ /ts/ /dz/ /m/ /n/ /ŋ/ /l/ /r/ /w/ /j/</h4>
+                <button class="btn btn-speak" onclick="speakText('iː ɪ e æ ɑː ʌ ɔː ɒ uː ʊ ɜː ə eɪ aɪ ɔɪ aʊ əʊ ɪə eə ʊə')">播放</button>
+                <button class="btn" onclick="startListen('iː ɪ e æ ɑː ʌ ɔː ɒ uː ʊ ɜː ə eɪ aɪ ɔɪ aʊ əʊ ɪə eə ʊə', (g,s)=>{
+                    document.getElementById('score_phon').innerText = '识别：'+g + '｜得分：'+s;
+                    document.getElementById('score_phon').className = s >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
+                    checkPassAndRemove('pron','音标','letter', s);
                 })">跟读打分</button>
-                <div id="score_vowel" class="score-text"></div>
+                <div id="score_phon" class="score-text"></div>
             </div>`;
         }
     },
@@ -887,110 +513,556 @@ const lessonData = {
                 {en:"mother", cn:"妈妈"},
                 {en:"father", cn:"爸爸"},
                 {en:"sister", cn:"姐妹"},
-                {en:"brother", cn:"兄弟"}
+                {en:"brother", cn:"兄弟"},
+                {en:"grandma", cn:"奶奶/外婆"},
+                {en:"grandpa", cn:"爷爷/外公"},
+                {en:"aunt", cn:"阿姨"},
+                {en:"uncle", cn:"叔叔"}
             ];
-            let html = "";
-            words.forEach(w=>{
-                html += `
-                <div class="word-row">
-                    <div><strong>${w.en}</strong></div>
-                    <div class="translation">翻译：${w.cn}</div>
-                    <div class="img-placeholder">预留AI图片位置</div>
-                    <button class="btn btn-speak" onclick="speakText('${w.en}')">播放</button>
-                    <button class="btn" onclick="startListen('${w.en}', (g,s)=>{
-                        document.getElementById('score_${w.en}').innerText = '识别：'+g + '｜得分：'+s;
-                        document.getElementById('score_${w.en}').className = s >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('pron','${w.en}','word', s);
-                    })">跟读打分</button>
-                    <br>默写：<input id="spell_${w.en}" placeholder="写出单词">
-                    <button class="btn btn-success" onclick="
-                        const user = document.getElementById('spell_${w.en}').value;
-                        const sc = calcScore('${w.en}', user);
-                        document.getElementById('spellsc_${w.en}').innerText = '默写得分：'+sc;
-                        document.getElementById('spellsc_${w.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('spell','${w.en}','word', sc);
-                    ">提交默写</button>
-                    <div id="score_${w.en}" class="score-text"></div>
-                    <div id="spellsc_${w.en}" class="score-text"></div>
-                </div>`;
-            })
-            return html;
+            return renderWordList(words);
         }
     },
     wordFruit: {
-        title: "2.2 水果类单词（进度 50%）",
+        title: "2.2 水果类单词",
         category: "word",
         render: () => {
             const words = [
                 {en:"apple", cn:"苹果"},
                 {en:"banana", cn:"香蕉"},
                 {en:"orange", cn:"橙子"},
-                {en:"grape", cn:"葡萄"}
+                {en:"grape", cn:"葡萄"},
+                {en:"pear", cn:"梨"},
+                {en:"peach", cn:"桃子"},
+                {en:"watermelon", cn:"西瓜"},
+                {en:"strawberry", cn:"草莓"}
             ];
-            let html = "";
-            words.forEach(w=>{
-                html += `
-                <div class="word-row">
-                    <div><strong>${w.en}</strong></div>
-                    <div class="translation">翻译：${w.cn}</div>
-                    <div class="img-placeholder">预留AI图片位置</div>
-                    <button class="btn btn-speak" onclick="speakText('${w.en}')">播放</button>
-                    <button class="btn" onclick="startListen('${w.en}', (g,s)=>{
-                        document.getElementById('score_${w.en}').innerText = '识别：'+g + '｜得分：'+s;
-                        document.getElementById('score_${w.en}').className = s >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('pron','${w.en}','word', s);
-                    })">跟读打分</button>
-                    <br>默写：<input id="spell_${w.en}" placeholder="写出单词">
-                    <button class="btn btn-success" onclick="
-                        const user = document.getElementById('spell_${w.en}').value;
-                        const sc = calcScore('${w.en}', user);
-                        document.getElementById('spellsc_${w.en}').innerText = '默写得分：'+sc;
-                        document.getElementById('spellsc_${w.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('spell','${w.en}','word', sc);
-                    ">提交默写</button>
-                    <div id="score_${w.en}" class="score-text"></div>
-                    <div id="spellsc_${w.en}" class="score-text"></div>
-                </div>`;
-            })
-            return html;
+            return renderWordList(words);
+        }
+    },
+    wordVegetable: {
+        title: "2.3 蔬菜类单词",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"tomato", cn:"西红柿"},
+                {en:"potato", cn:"土豆"},
+                {en:"carrot", cn:"胡萝卜"},
+                {en:"cabbage", cn:"卷心菜"},
+                {en:"onion", cn:"洋葱"},
+                {en:"cucumber", cn:"黄瓜"},
+                {en:"spinach", cn:"菠菜"},
+                {en:"broccoli", cn:"西兰花"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordFood: {
+        title: "2.4 主食食物",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"rice", cn:"米饭"},
+                {en:"bread", cn:"面包"},
+                {en:"noodle", cn:"面条"},
+                {en:"egg", cn:"鸡蛋"},
+                {en:"meat", cn:"肉"},
+                {en:"chicken", cn:"鸡肉"},
+                {en:"fish", cn:"鱼"},
+                {en:"cheese", cn:"奶酪"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordDrink: {
+        title: "2.5 饮品",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"water", cn:"水"},
+                {en:"milk", cn:"牛奶"},
+                {en:"tea", cn:"茶"},
+                {en:"coffee", cn:"咖啡"},
+                {en:"juice", cn:"果汁"},
+                {en:"cola", cn:"可乐"},
+                {en:"soda", cn:"汽水"},
+                {en:"beer", cn:"啤酒"}
+            ];
+            return renderWordList(words);
         }
     },
     wordAnimal: {
-        title: "2.3 动物类单词",
+        title: "2.6 动物类单词",
         category: "word",
         render: () => {
             const words = [
                 {en:"cat", cn:"猫"},
                 {en:"dog", cn:"狗"},
                 {en:"bird", cn:"鸟"},
-                {en:"tiger", cn:"老虎"}
+                {en:"tiger", cn:"老虎"},
+                {en:"lion", cn:"狮子"},
+                {en:"rabbit", cn:"兔子"},
+                {en:"panda", cn:"熊猫"},
+                {en:"elephant", cn:"大象"}
             ];
-            let html = "";
-            words.forEach(w=>{
-                html += `
-                <div class="word-row">
-                    <div><strong>${w.en}</strong></div>
-                    <div class="translation">翻译：${w.cn}</div>
-                    <div class="img-placeholder">预留AI图片位置</div>
-                    <button class="btn btn-speak" onclick="speakText('${w.en}')">播放</button>
-                    <button class="btn" onclick="startListen('${w.en}', (g,s)=>{
-                        document.getElementById('score_${w.en}').innerText = '识别：'+g + '｜得分：'+s;
-                        document.getElementById('score_${w.en}').className = s >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('pron','${w.en}','word', s);
-                    })">跟读打分</button>
-                    <br>默写：<input id="spell_${w.en}" placeholder="写出单词">
-                    <button class="btn btn-success" onclick="
-                        const user = document.getElementById('spell_${w.en}').value;
-                        const sc = calcScore('${w.en}', user);
-                        document.getElementById('spellsc_${w.en}').innerText = '默写得分：'+sc;
-                        document.getElementById('spellsc_${w.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('spell','${w.en}','word', sc);
-                    ">提交默写</button>
-                    <div id="score_${w.en}" class="score-text"></div>
-                    <div id="spellsc_${w.en}" class="score-text"></div>
-                </div>`;
-            })
-            return html;
+            return renderWordList(words);
+        }
+    },
+    wordBody: {
+        title: "2.7 身体部位",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"head", cn:"头"},
+                {en:"eye", cn:"眼睛"},
+                {en:"ear", cn:"耳朵"},
+                {en:"nose", cn:"鼻子"},
+                {en:"mouth", cn:"嘴"},
+                {en:"hand", cn:"手"},
+                {en:"arm", cn:"胳膊"},
+                {en:"leg", cn:"腿"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordColor: {
+        title: "2.8 颜色",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"red", cn:"红色"},
+                {en:"blue", cn:"蓝色"},
+                {en:"green", cn:"绿色"},
+                {en:"yellow", cn:"黄色"},
+                {en:"black", cn:"黑色"},
+                {en:"white", cn:"白色"},
+                {en:"purple", cn:"紫色"},
+                {en:"orange", cn:"橙色"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordNumber: {
+        title: "2.9 数字",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"one", cn:"一"},
+                {en:"two", cn:"二"},
+                {en:"three", cn:"三"},
+                {en:"four", cn:"四"},
+                {en:"five", cn:"五"},
+                {en:"six", cn:"六"},
+                {en:"seven", cn:"七"},
+                {en:"eight", cn:"八"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordWeek: {
+        title: "2.10 星期",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"Monday", cn:"周一"},
+                {en:"Tuesday", cn:"周二"},
+                {en:"Wednesday", cn:"周三"},
+                {en:"Thursday", cn:"周四"},
+                {en:"Friday", cn:"周五"},
+                {en:"Saturday", cn:"周六"},
+                {en:"Sunday", cn:"周日"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordMonth: {
+        title: "2.11 月份",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"January", cn:"一月"},
+                {en:"February", cn:"二月"},
+                {en:"March", cn:"三月"},
+                {en:"April", cn:"四月"},
+                {en:"May", cn:"五月"},
+                {en:"June", cn:"六月"},
+                {en:"July", cn:"七月"},
+                {en:"August", cn:"八月"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordWeather: {
+        title: "2.12 季节与天气",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"spring", cn:"春天"},
+                {en:"summer", cn:"夏天"},
+                {en:"autumn", cn:"秋天"},
+                {en:"winter", cn:"冬天"},
+                {en:"sunny", cn:"晴朗"},
+                {en:"rainy", cn:"下雨"},
+                {en:"windy", cn:"刮风"},
+                {en:"cloudy", cn:"多云"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordClothes: {
+        title: "2.13 衣物",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"shirt", cn:"衬衫"},
+                {en:"skirt", cn:"裙子"},
+                {en:"pants", cn:"裤子"},
+                {en:"coat", cn:"外套"},
+                {en:"sock", cn:"袜子"},
+                {en:"shoe", cn:"鞋子"},
+                {en:"hat", cn:"帽子"},
+                {en:"dress", cn:"连衣裙"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordSchool: {
+        title: "2.14 学校物品",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"book", cn:"书"},
+                {en:"pen", cn:"钢笔"},
+                {en:"pencil", cn:"铅笔"},
+                {en:"ruler", cn:"尺子"},
+                {en:"eraser", cn:"橡皮"},
+                {en:"bag", cn:"书包"},
+                {en:"desk", cn:"课桌"},
+                {en:"chair", cn:"椅子"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordJob: {
+        title: "2.15 职业",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"teacher", cn:"老师"},
+                {en:"doctor", cn:"医生"},
+                {en:"nurse", cn:"护士"},
+                {en:"driver", cn:"司机"},
+                {en:"policeman", cn:"警察"},
+                {en:"farmer", cn:"农民"},
+                {en:"cook", cn:"厨师"},
+                {en:"worker", cn:"工人"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordTransport: {
+        title: "2.16 交通工具",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"car", cn:"小汽车"},
+                {en:"bus", cn:"公交车"},
+                {en:"bike", cn:"自行车"},
+                {en:"train", cn:"火车"},
+                {en:"plane", cn:"飞机"},
+                {en:"ship", cn:"轮船"},
+                {en:"subway", cn:"地铁"},
+                {en:"taxi", cn:"出租车"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordHome: {
+        title: "2.17 房屋家具",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"house", cn:"房子"},
+                {en:"door", cn:"门"},
+                {en:"window", cn:"窗户"},
+                {en:"sofa", cn:"沙发"},
+                {en:"table", cn:"桌子"},
+                {en:"bed", cn:"床"},
+                {en:"lamp", cn:"灯"},
+                {en:"clock", cn:"时钟"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordKitchen: {
+        title: "2.18 厨房用品",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"bowl", cn:"碗"},
+                {en:"plate", cn:"盘子"},
+                {en:"spoon", cn:"勺子"},
+                {en:"fork", cn:"叉子"},
+                {en:"knife", cn:"刀"},
+                {en:"cup", cn:"杯子"},
+                {en:"pot", cn:"锅"},
+                {en:"fridge", cn:"冰箱"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordSport: {
+        title: "2.19 运动爱好",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"run", cn:"跑步"},
+                {en:"swim", cn:"游泳"},
+                {en:"football", cn:"足球"},
+                {en:"basketball", cn:"篮球"},
+                {en:"dance", cn:"跳舞"},
+                {en:"sing", cn:"唱歌"},
+                {en:"draw", cn:"画画"},
+                {en:"read", cn:"阅读"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordNature: {
+        title: "2.20 自然植物",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"tree", cn:"树"},
+                {en:"flower", cn:"花"},
+                {en:"grass", cn:"草"},
+                {en:"river", cn:"河流"},
+                {en:"mountain", cn:"山"},
+                {en:"sun", cn:"太阳"},
+                {en:"moon", cn:"月亮"},
+                {en:"star", cn:"星星"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordPlace: {
+        title: "2.21 地点建筑",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"park", cn:"公园"},
+                {en:"hospital", cn:"医院"},
+                {en:"library", cn:"图书馆"},
+                {en:"shop", cn:"商店"},
+                {en:"school", cn:"学校"},
+                {en:"bank", cn:"银行"},
+                {en:"station", cn:"车站"},
+                {en:"museum", cn:"博物馆"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordTech: {
+        title: "2.22 电子科技",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"phone", cn:"手机"},
+                {en:"computer", cn:"电脑"},
+                {en:"camera", cn:"相机"},
+                {en:"tv", cn:"电视"},
+                {en:"radio", cn:"收音机"},
+                {en:"watch", cn:"手表"},
+                {en:"keyboard", cn:"键盘"},
+                {en:"mouse", cn:"鼠标"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordMood: {
+        title: "2.23 情绪感受",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"happy", cn:"开心"},
+                {en:"sad", cn:"难过"},
+                {en:"angry", cn:"生气"},
+                {en:"tired", cn:"疲惫"},
+                {en:"afraid", cn:"害怕"},
+                {en:"excited", cn:"兴奋"},
+                {en:"bored", cn:"无聊"},
+                {en:"surprised", cn:"惊讶"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordHealth: {
+        title: "2.24 健康",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"healthy", cn:"健康的"},
+                {en:"sick", cn:"生病"},
+                {en:"pain", cn:"疼痛"},
+                {en:"fever", cn:"发烧"},
+                {en:"cough", cn:"咳嗽"},
+                {en:"sleep", cn:"睡觉"},
+                {en:"rest", cn:"休息"},
+                {en:"medicine", cn:"药"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordVerb: {
+        title: "2.25 常用动词",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"go", cn:"去"},
+                {en:"come", cn:"来"},
+                {en:"see", cn:"看见"},
+                {en:"say", cn:"说"},
+                {en:"make", cn:"制作"},
+                {en:"take", cn:"拿"},
+                {en:"give", cn:"给"},
+                {en:"get", cn:"得到"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordAdj: {
+        title: "2.26 常用形容词",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"big", cn:"大的"},
+                {en:"small", cn:"小的"},
+                {en:"tall", cn:"高的"},
+                {en:"short", cn:"矮的"},
+                {en:"new", cn:"新的"},
+                {en:"old", cn:"旧的"},
+                {en:"fast", cn:"快的"},
+                {en:"slow", cn:"慢的"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordPrep: {
+        title: "2.27 方位介词",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"in", cn:"在里面"},
+                {en:"on", cn:"在上面"},
+                {en:"under", cn:"在下面"},
+                {en:"behind", cn:"在后面"},
+                {en:"beside", cn:"在旁边"},
+                {en:"near", cn:"靠近"},
+                {en:"between", cn:"在中间"},
+                {en:"above", cn:"在上方"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordShop: {
+        title: "2.28 购物金钱",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"money", cn:"钱"},
+                {en:"price", cn:"价格"},
+                {en:"buy", cn:"买"},
+                {en:"sell", cn:"卖"},
+                {en:"cheap", cn:"便宜"},
+                {en:"expensive", cn:"贵"},
+                {en:"discount", cn:"折扣"},
+                {en:"cash", cn:"现金"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordTool: {
+        title: "2.29 工具",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"hammer", cn:"锤子"},
+                {en:"knife", cn:"小刀"},
+                {en:"scissors", cn:"剪刀"},
+                {en:"tape", cn:"胶带"},
+                {en:"glue", cn:"胶水"},
+                {en:"brush", cn:"刷子"},
+                {en:"screwdriver", cn:"螺丝刀"},
+                {en:"ruler", cn:"尺子"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordMusic: {
+        title: "2.30 乐器",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"piano", cn:"钢琴"},
+                {en:"guitar", cn:"吉他"},
+                {en:"drum", cn:"鼓"},
+                {en:"violin", cn:"小提琴"},
+                {en:"flute", cn:"长笛"},
+                {en:"harp", cn:"竖琴"},
+                {en:"trumpet", cn:"小号"},
+                {en:"cello", cn:"大提琴"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordSubject: {
+        title: "2.31 学科",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"math", cn:"数学"},
+                {en:"English", cn:"英语"},
+                {en:"Chinese", cn:"语文"},
+                {en:"science", cn:"科学"},
+                {en:"art", cn:"美术"},
+                {en:"music", cn:"音乐"},
+                {en:"PE", cn:"体育"},
+                {en:"history", cn:"历史"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordFestival: {
+        title: "2.32 节日",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"Christmas", cn:"圣诞节"},
+                {en:"New Year", cn:"新年"},
+                {en:"Halloween", cn:"万圣节"},
+                {en:"Easter", cn:"复活节"},
+                {en:"Thanksgiving", cn:"感恩节"},
+                {en:"Spring Festival", cn:"春节"},
+                {en:"Mid-Autumn Festival", cn:"中秋节"},
+                {en:"Children's Day", cn:"儿童节"}
+            ];
+            return renderWordList(words);
+        }
+    },
+    wordCountry: {
+        title: "2.33 国家与语言",
+        category: "word",
+        render: () => {
+            const words = [
+                {en:"China", cn:"中国"},
+                {en:"America", cn:"美国"},
+                {en:"England", cn:"英国"},
+                {en:"Canada", cn:"加拿大"},
+                {en:"Australia", cn:"澳大利亚"},
+                {en:"Japanese", cn:"日语"},
+                {en:"French", cn:"法语"},
+                {en:"German", cn:"德语"}
+            ];
+            return renderWordList(words);
         }
     },
     sentenceBasic: {
@@ -1002,31 +1074,7 @@ const lessonData = {
                 {en:"She is my sister.", cn:"她是我的妹妹。"},
                 {en:"The dog runs fast.", cn:"这只狗跑得很快。"}
             ];
-            let html = "";
-            sentences.forEach(s=>{
-                html += `
-                <div class="word-row">
-                    <div><strong>${s.en}</strong></div>
-                    <div class="translation">翻译：${s.cn}</div>
-                    <button class="btn btn-speak" onclick="speakText('${s.en}')">播放</button>
-                    <button class="btn" onclick="startListen('${s.en}', (g,sc)=>{
-                        document.getElementById('score_${s.en}').innerText = '识别：'+g + '｜得分：'+sc;
-                        document.getElementById('score_${s.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('pron','${s.en}','sentence', sc);
-                    })">跟读打分</button>
-                    <br>默写：<input id="spell_${s.en}" placeholder="写出句子">
-                    <button class="btn btn-success" onclick="
-                        const user = document.getElementById('spell_${s.en}').value;
-                        const sc = calcScore('${s.en}', user);
-                        document.getElementById('spellsc_${s.en}').innerText = '默写得分：'+sc;
-                        document.getElementById('spellsc_${s.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('spell','${s.en}','sentence', sc);
-                    ">提交默写</button>
-                    <div id="score_${s.en}" class="score-text"></div>
-                    <div id="spellsc_${s.en}" class="score-text"></div>
-                </div>`;
-            })
-            return html;
+            return renderSentenceList(sentences);
         }
     },
     grammarTense: {
@@ -1037,31 +1085,7 @@ const lessonData = {
                 {en:"I eat an apple every day.", cn:"我每天吃一个苹果（一般现在时）"},
                 {en:"I am eating an apple now.", cn:"我现在正在吃苹果（现在进行时）"}
             ];
-            let html = "";
-            sentences.forEach(s=>{
-                html += `
-                <div class="word-row">
-                    <div><strong>${s.en}</strong></div>
-                    <div class="translation">翻译：${s.cn}</div>
-                    <button class="btn btn-speak" onclick="speakText('${s.en}')">播放</button>
-                    <button class="btn" onclick="startListen('${s.en}', (g,sc)=>{
-                        document.getElementById('score_${s.en}').innerText = '识别：'+g + '｜得分：'+sc;
-                        document.getElementById('score_${s.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('pron','${s.en}','sentence', sc);
-                    })">跟读打分</button>
-                    <br>默写：<input id="spell_${s.en}" placeholder="写出句子">
-                    <button class="btn btn-success" onclick="
-                        const user = document.getElementById('spell_${s.en}').value;
-                        const sc = calcScore('${s.en}', user);
-                        document.getElementById('spellsc_${s.en}').innerText = '默写得分：'+sc;
-                        document.getElementById('spellsc_${s.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('spell','${s.en}','sentence', sc);
-                    ">提交默写</button>
-                    <div id="score_${s.en}" class="score-text"></div>
-                    <div id="spellsc_${s.en}" class="score-text"></div>
-                </div>`;
-            })
-            return html;
+            return renderSentenceList(sentences);
         }
     },
     ieltsSpeak: {
@@ -1072,31 +1096,7 @@ const lessonData = {
                 {en:"I enjoy reading books in my free time.", cn:"我空闲的时候喜欢看书。"},
                 {en:"I think travelling can broaden our horizons.", cn:"我认为旅行可以开阔我们的眼界。"}
             ];
-            let html = "";
-            sentences.forEach(s=>{
-                html += `
-                <div class="word-row">
-                    <div><strong>${s.en}</strong></div>
-                    <div class="translation">翻译：${s.cn}</div>
-                    <button class="btn btn-speak" onclick="speakText('${s.en}')">播放</button>
-                    <button class="btn" onclick="startListen('${s.en}', (g,sc)=>{
-                        document.getElementById('score_${s.en}').innerText = '识别：'+g + '｜得分：'+sc;
-                        document.getElementById('score_${s.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('pron','${s.en}','ielts', sc);
-                    })">跟读打分</button>
-                    <br>默写：<input id="spell_${s.en}" placeholder="写出句子">
-                    <button class="btn btn-success" onclick="
-                        const user = document.getElementById('spell_${s.en}').value;
-                        const sc = calcScore('${s.en}', user);
-                        document.getElementById('spellsc_${s.en}').innerText = '默写得分：'+sc;
-                        document.getElementById('spellsc_${s.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('spell','${s.en}','ielts', sc);
-                    ">提交默写</button>
-                    <div id="score_${s.en}" class="score-text"></div>
-                    <div id="spellsc_${s.en}" class="score-text"></div>
-                </div>`;
-            })
-            return html;
+            return renderSentenceList(sentences);
         }
     },
     ieltsWrite: {
@@ -1107,34 +1107,68 @@ const lessonData = {
                 {en:"The chart shows the changes in population over ten years.", cn:"图表展示了十年间人口的变化。"},
                 {en:"It is clear that technology changes our lifestyle greatly.", cn:"很明显科技极大改变了我们的生活方式。"}
             ];
-            let html = "";
-            sentences.forEach(s=>{
-                html += `
-                <div class="word-row">
-                    <div><strong>${s.en}</strong></div>
-                    <div class="translation">翻译：${s.cn}</div>
-                    <button class="btn btn-speak" onclick="speakText('${s.en}')">播放</button>
-                    <button class="btn" onclick="startListen('${s.en}', (g,sc)=>{
-                        document.getElementById('score_${s.en}').innerText = '识别：'+g + '｜得分：'+sc;
-                        document.getElementById('score_${s.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('pron','${s.en}','essay', sc);
-                    })">跟读打分</button>
-                    <br>默写：<input id="spell_${s.en}" placeholder="写出句子">
-                    <button class="btn btn-success" onclick="
-                        const user = document.getElementById('spell_${s.en}').value;
-                        const sc = calcScore('${s.en}', user);
-                        document.getElementById('spellsc_${s.en}').innerText = '默写得分：'+sc;
-                        document.getElementById('spellsc_${s.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
-                        checkPassAndRemove('spell','${s.en}','essay', sc);
-                    ">提交默写</button>
-                    <div id="score_${s.en}" class="score-text"></div>
-                    <div id="spellsc_${s.en}" class="score-text"></div>
-                </div>`;
-            })
-            return html;
+            return renderSentenceList(sentences);
         }
     }
 };
+
+function renderWordList(words){
+    let html = "";
+    words.forEach(w=>{
+        html += `
+        <div class="word-row">
+            <div><strong>${w.en}</strong></div>
+            <div class="translation">翻译：${w.cn}</div>
+            <div class="img-placeholder">预留AI图片位置</div>
+            <button class="btn btn-speak" onclick="speakText('${w.en}')">播放</button>
+            <button class="btn" onclick="startListen('${w.en}', (g,s)=>{
+                document.getElementById('score_${w.en}').innerText = '识别：'+g + '｜得分：'+s;
+                document.getElementById('score_${w.en}').className = s >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
+                checkPassAndRemove('pron','${w.en}','word', s);
+            })">跟读打分</button>
+            <br>默写：<input id="spell_${w.en}" placeholder="写出单词">
+            <button class="btn btn-success" onclick="
+                const user = document.getElementById('spell_${w.en}').value;
+                const sc = calcScore('${w.en}', user);
+                document.getElementById('spellsc_${w.en}').innerText = '默写得分：'+sc;
+                document.getElementById('spellsc_${w.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
+                checkPassAndRemove('spell','${w.en}','word', sc);
+            ">提交默写</button>
+            <button class="btn btn-bookmark" onclick="saveBookmark('${w.en} : ${w.cn}')">收藏</button>
+            <div id="score_${w.en}" class="score-text"></div>
+            <div id="spellsc_${w.en}" class="score-text"></div>
+        </div>`;
+    })
+    return html;
+}
+function renderSentenceList(sentences){
+    let html = "";
+    sentences.forEach(s=>{
+        html += `
+        <div class="word-row">
+            <div><strong>${s.en}</strong></div>
+            <div class="translation">翻译：${s.cn}</div>
+            <button class="btn btn-speak" onclick="speakText('${s.en}')">播放</button>
+            <button class="btn" onclick="startListen('${s.en}', (g,sc)=>{
+                document.getElementById('score_${s.en}').innerText = '识别：'+g + '｜得分：'+sc;
+                document.getElementById('score_${s.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
+                checkPassAndRemove('pron','${s.en}','sentence', sc);
+            })">跟读打分</button>
+            <br>默写：<input id="spell_${s.en}" placeholder="写出句子">
+            <button class="btn btn-success" onclick="
+                const user = document.getElementById('spell_${s.en}').value;
+                const sc = calcScore('${s.en}', user);
+                document.getElementById('spellsc_${s.en}').innerText = '默写得分：'+sc;
+                document.getElementById('spellsc_${s.en}').className = sc >= ${PASS_SCORE} ? 'score-text score-pass' : 'score-text score-low';
+                checkPassAndRemove('spell','${s.en}','sentence', sc);
+            ">提交默写</button>
+            <button class="btn btn-bookmark" onclick="saveBookmark('${s.en} : ${s.cn}')">收藏</button>
+            <div id="score_${s.en}" class="score-text"></div>
+            <div id="spellsc_${s.en}" class="score-text"></div>
+        </div>`;
+    })
+    return html;
+}
 
 document.querySelectorAll(".course-item").forEach(el=>{
     el.onclick = () => {
@@ -1145,87 +1179,3 @@ document.querySelectorAll(".course-item").forEach(el=>{
 })
 
 document.querySelectorAll(".nav-link").forEach(link=>{
-    link.onclick = (e)=>{
-        e.preventDefault();
-        const t = link.dataset.target;
-        document.querySelectorAll(".nav-link").forEach(n=>n.classList.remove("active"));
-        document.querySelectorAll(".tab-content").forEach(c=>c.classList.remove("active"));
-        link.classList.add("active");
-        document.getElementById(t).classList.add("active");
-    }
-})
-
-function switchErrorType(type) {
-    currentErrorType = type;
-    renderError();
-}
-function switchErrorCategory(cat) {
-    currentErrorCategory = cat;
-    renderError();
-}
-function renderError() {
-    const box = document.getElementById("errorList");
-    const list = getStorage("errorList").filter(x=>x.type === currentErrorType && x.category === currentErrorCategory);
-    if(list.length === 0) { box.innerHTML = "<p>暂无该分类错题</p>"; return; }
-    box.innerHTML = list.map(x=>`
-        <div class="word-row">
-            <div>${x.text}｜分类：${x.category}</div>
-            <button class="btn btn-speak" onclick="speakText('${x.text}')">播放</button>
-        </div>
-    `).join("");
-}
-
-function saveBookmark(text) {
-    const b = getStorage("bookmark");
-    b.push({text, t: new Date().toLocaleString()});
-    setStorage("bookmark", b);
-    renderBookmark();
-}
-function renderBookmark() {
-    const box = document.getElementById("bookmarkList");
-    const list = getStorage("bookmark");
-    box.innerHTML = list.map(x=>`<div style="margin:8px 0;">${x.text}<button class="btn btn-speak" onclick="speakText('${x.text}')">播放</button><br><small>${x.t}</small></div>`).join("");
-}
-function saveNote() {
-    const v = document.getElementById("noteInput").value.trim();
-    if(!v) return;
-    const n = getStorage("notes");
-    n.push({text:v, t:new Date().toLocaleString()});
-    setStorage("notes", n);
-    renderNote();
-}
-function renderNote() {
-    const box = document.getElementById("noteList");
-    const list = getStorage("notes");
-    box.innerHTML = list.map(x=>`<div style="margin:8px 0;">${x.text}<br><small>${x.t}</small></div>`).join("");
-}
-function saveProgressManual() {
-    const noteText = document.getElementById("progressInput").value.trim();
-    if(!noteText) return;
-    const p = getStorage("progress");
-    p.push({time: new Date().toLocaleString(), note: noteText});
-    setStorage("progress", p);
-    renderProgress();
-    document.getElementById("progressInput").value = "";
-}
-function renderProgress() {
-    const box = document.getElementById("progressList");
-    const list = getStorage("progress");
-    box.innerHTML = list.map(x=>`<li>${x.time} - ${x.note}</li>`).join("");
-}
-
-function updateTodayTime() {
-    const used = Math.round((Date.now() - startTime) / 60000);
-    document.getElementById("todayTime").innerText = used;
-}
-setInterval(updateTodayTime, 60000);
-
-window.onload = () => {
-    renderBookmark();
-    renderNote();
-    renderProgress();
-    renderError();
-}
-</script>
-</body>
-</html>

@@ -3,43 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English Road to IELTS | 柔和课本风</title>
+<title>English Road to IELTS | 应试版</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#f8f6f0;color:#333}
-nav{background:#e6f7ef;padding:16px;box-shadow:0 2px 8px #00000010}
-nav a{margin:0 10px;text-decoration:none;color:#206b4e;font-weight:500}
-.container{padding:24px;max-width:1000px;margin:0 auto}
-.card{background:#fff;padding:20px;border-radius:14px;box-shadow:0 3px 10px #00000008;margin-bottom:18px}
-.btn{background:#42b983;color:#fff;border:none;padding:10px 16px;border-radius:999px;cursor:pointer;margin:4px}
-input,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
+body{background:#fff;color:#111}
+nav{background:#222;padding:14px}
+nav a{color:#fff;text-decoration:none;margin:0 8px;font-size:14px}
+.container{padding:20px;max-width:1100px;margin:0 auto}
+.highlight{color:#d62828;font-weight:bold}
+.box{border:1px solid #ccc;padding:16px;margin:12px 0}
+.btn{background:#d62828;color:#fff;border:none;padding:9px 14px;cursor:pointer}
+input,textarea{width:100%;padding:9px;border:1px solid #999;margin:6px 0}
 </style>
 </head>
 <body>
 <nav>
   <a href="#">首页</a>
-  <a href="#">字母</a>
-  <a href="#">音标</a>
-  <a href="#">单词</a>
-  <a href="#">语法句子</a>
-  <a href="#">口语</a>
-  <a href="#">写作</a>
-  <a href="#">雅思</a>
+  <a href="#">听力</a>
+  <a href="#">阅读</a>
+  <a href="#">写作Task1</a>
+  <a href="#">写作Task2</a>
+  <a href="#">口语Part1-3</a>
+  <a href="#">计时模考</a>
 </nav>
 <div class="container">
-  <div class="card">
-    <h3>📖 零基础 → 雅思学习站</h3>
-    <p>适合慢慢打基础，跟读、记单词、练习作文</p>
+  <h3>IELTS 备考工具 <span class="highlight">重点标记红色</span></h3>
+  <div class="box">
+    <h4>范文朗读</h4>
+    <input id="speakText" value="The chart illustrates the change in population over the decade.">
+    <button class="btn" onclick="speak()">朗读</button>
   </div>
-  <div class="card">
-    <h4>文字朗读</h4>
-    <input id="speakText" value="Practice English every day.">
-    <button class="btn" onclick="speak()">播放</button>
-  </div>
-  <div class="card">
-    <h4>跟读练习</h4>
-    <button class="btn" onclick="startRec()">录音跟读</button>
+  <div class="box">
+    <h4>口语录音练习</h4>
+    <button class="btn" onclick="startRec()">开始录音</button>
     <p id="recResult"></p>
+  </div>
+  <div class="box">
+    <h4>快速提示</h4>
+    <p>适合刷题、看范文、计时训练，信息紧凑</p>
   </div>
 </div>
 <script>
@@ -47,7 +48,7 @@ const synth = window.speechSynthesis;
 function speak(){
   const text = document.getElementById("speakText").value;
   const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = "en-US";
+  utter.lang = "en-GB";
   synth.speak(utter);
 }
 let rec;
@@ -58,7 +59,7 @@ function startRec(){
     return;
   }
   rec = new SpeechRecognition();
-  rec.lang = "en-US";
+  rec.lang = "en-GB";
   rec.onresult = e=>{
     const got = e.results[0][0].transcript;
     document.getElementById("recResult").innerText = `识别结果：${got}`;
